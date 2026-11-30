@@ -1,0 +1,162 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeContent[lang] ?? homeContent.es;
+---
+
+<section id="store-locator" class="w-full py-8 sm:py-12" data-animate="fade-up">
+  <div class="relative overflow-hidden shadow-md">
+    <!-- Pharmacy Aisle Background Image -->
+    <img
+      src={t.storeLocator.backgroundImage}
+      alt={t.storeLocator.backgroundAlt}
+      loading="lazy"
+      class="absolute inset-0 h-full w-full object-cover object-right"
+    />
+
+    <!-- Brand Green Horizontal Gradient Overlay -->
+    <div class="bg-antigrip-locator relative z-10 px-6 py-12 sm:px-12 sm:py-16">
+      <div class="mx-auto max-w-6xl">
+        <div class="max-w-lg text-[var(--color-text-inverse)]">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            {t.storeLocator.title}
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-[var(--color-text-inverse)]/90">
+            {t.storeLocator.subtitle}
+          </p>
+
+          <form
+            class="store-locator-form mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 rounded-xl bg-[var(--color-surface-card)] p-2 shadow-sm"
+            data-searching={t.storeLocator.searchingLabel}
+            data-empty={t.storeLocator.emptyResultLabel}
+            data-invalid={t.storeLocator.invalidZipLabel}
+            data-zip-prefix={t.storeLocator.zipPrefixLabel}
+          >
+            <input
+              type="text"
+              name="zipCode"
+              maxlength="40"
+              placeholder={t.storeLocator.inputPlaceholder}
+              aria-label={t.storeLocator.inputAriaLabel}
+              class="flex-1 bg-transparent px-3 py-2 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="btn-antigrip-primary rounded-lg px-7 py-2.5 text-xs sm:text-sm font-bold tracking-wide shrink-0 cursor-pointer"
+            >
+              {t.storeLocator.submitLabel}
+            </button>
+          </form>
+
+          <!-- Status message (searching / empty) -->
+          <div class="store-locator-status mt-4 text-sm" aria-live="polite"></div>
+        </div>
+
+        <!-- Hidden until user searches: Clickable Place Items + Embedded Google Map -->
+        <div class="store-locator-panel hidden mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 store-locator-results space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+
+          <div class="lg:col-span-7">
+            <div class="overflow-hidden rounded-2xl bg-[var(--color-surface-card)] shadow-lg border-2 border-white/80 h-72 sm:h-80">
+              <iframe
+                class="store-locator-map h-full w-full border-0"
+                src=""
+                title={t.storeLocator.mapTitle}
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { actions } from 'astro:actions';
+
+  function initStoreLocator() {
+    const forms = document.querySelectorAll('.store-locator-form');
+    forms.forEach((formEl) => {
+      const form = formEl as HTMLFormElement;
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+
+      const section = form.closest('#store-locator');
+      const input = form.querySelector('input[name="zipCode"]') as HTMLInputElement | null;
+      const statusEl = section?.querySelector('.store-locator-status') as HTMLElement | null;
+      const panelEl = section?.querySelector('.store-locator-panel') as HTMLElement | null;
+      const resultsEl = section?.querySelector('.store-locator-results') as HTMLElement | null;
+      const mapIframe = section?.querySelector('.store-locator-map') as HTMLIFrameElement | null;
+      if (!input || !statusEl || !panelEl || !resultsEl || !mapIframe) return;
+
+      const searchingLabel = form.dataset.searching ?? '';
+      const emptyLabel = form.dataset.empty ?? '';
+      const zipPrefix = form.dataset.zipPrefix ?? '';
+
+      const updateMap = (address: string) => {
+        mapIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const zipCode = input.value.trim();
+
+        statusEl.innerHTML = `<p class="rounded-xl bg-black/25 px-4 py-2.5 text-white/90 inline-block">${searchingLabel}</p>`;
+
+        const { data, error } = await actions.searchPlaces({ zipCode });
+
+        if (error || !data || data.data.length === 0) {
+          panelEl.classList.add('hidden');
+          resultsEl.innerHTML = '';
+          statusEl.innerHTML = `<p class="rounded-xl bg-black/35 px-4 py-2.5 text-white inline-block">${emptyLabel}</p>`;
+          return;
+        }
+
+        statusEl.innerHTML = '';
+        const places = data.data;
+        updateMap(places[0].address);
+        panelEl.classList.remove('hidden');
+
+        resultsEl.innerHTML = places
+          .map(
+            (place) => `
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="place-link-item flex items-center justify-between gap-3 rounded-xl bg-white/95 px-4 py-3 text-[var(--color-text-primary)] shadow-sm hover:bg-white hover:ring-2 hover:ring-[var(--color-brand-emerald)] transition-all"
+                data-address="${place.address}"
+              >
+                <div>
+                  <p class="font-bold text-xs sm:text-sm text-[var(--color-text-primary)]">${place.name}</p>
+                  <p class="text-xs text-[var(--color-text-secondary)] mt-0.5">${place.address}</p>
+                </div>
+                <span class="shrink-0 rounded-md bg-[var(--color-brand-primary)]/10 px-2.5 py-1 text-xs font-bold text-[var(--color-brand-primary)]">
+                  ${zipPrefix} ${place.zipCode}
+                </span>
+              </a>
+            `
+          )
+          .join('');
+
+        resultsEl.querySelectorAll('.place-link-item').forEach((link) => {
+          link.addEventListener('mouseenter', () => {
+            const addr = (link as HTMLElement).dataset.address;
+            if (addr) updateMap(addr);
+          });
+        });
+      });
+    });
+  }
+
+  initStoreLocator();
+  document.addEventListener('astro:page-load', initStoreLocator);
+</script>

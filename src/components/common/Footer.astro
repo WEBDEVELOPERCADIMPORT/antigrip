@@ -1,0 +1,30 @@
+---
+import type { Lang } from "../../i18n/config.i18n";
+import globalContent from "../../data/site-global-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const g = globalContent[lang] ?? globalContent.es;
+---
+
+<footer class="w-full bg-[var(--color-brand-dark)] text-[var(--color-text-inverse)] py-10 px-4">
+  <div class="mx-auto max-w-6xl flex flex-col items-center justify-center text-center gap-3">
+    <a href={`/${lang}`} class="inline-block focus:outline-none">
+      <img
+        src={g.brand.logoWhite}
+        alt={g.brand.logoAlt}
+        class="h-10 w-auto object-contain mx-auto"
+        loading="lazy"
+      />
+    </a>
+    <p class="text-sm sm:text-base font-medium text-[var(--color-text-inverse)]/95">
+      {g.brand.tagline}
+    </p>
+    <p class="mt-2 text-xs text-[var(--color-text-inverse)]/75">
+      {g.footer.copyright}
+    </p>
+  </div>
+</footer>

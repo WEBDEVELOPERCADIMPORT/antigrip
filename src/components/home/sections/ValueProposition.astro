@@ -1,0 +1,35 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+import BenefitCard from "../components/BenefitCard.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeContent[lang] ?? homeContent.es;
+---
+
+<section class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+  <div class="mx-auto max-w-3xl text-center" data-animate="fade-up">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight">
+      {t.valueProposition.title}
+    </h2>
+    <p class="mt-4 text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed">
+      {t.valueProposition.description}
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+    {t.valueProposition.pillars.map((pillar, idx) => (
+      <BenefitCard
+        icon={pillar.icon}
+        iconAlt={pillar.iconAlt}
+        title={pillar.title}
+        description={pillar.description}
+        delay={(idx + 1) * 100}
+      />
+    ))}
+  </div>
+</section>

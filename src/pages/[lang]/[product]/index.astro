@@ -1,0 +1,45 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import productContent from "../../../data/site-product-content.json";
+import { LANGUAGES, type Lang } from "../../../i18n/config.i18n";
+import { actions } from "astro:actions";
+import ProductHeader from "../../../components/product/sections/ProductHeader.astro";
+import ProductDetailHero from "../../../components/product/sections/ProductDetailHero.astro";
+import RecommendedProducts from "../../../components/product/sections/RecommendedProducts.astro";
+
+const lang = Astro.params.lang as Lang;
+const productSlug = Astro.params.product;
+
+if (!(lang in LANGUAGES) || !(lang in productContent) || !productSlug) {
+  return Astro.redirect("/404");
+}
+
+const { data: productResponse, error } = await Astro.callAction(
+  actions.getProductBySlug,
+  { lang, slug: productSlug }
+);
+
+if (error || !productResponse?.data) {
+  return Astro.redirect("/404");
+}
+
+const product = productResponse.data;
+const content = productContent[lang];
+
+const { data: recommendedResponse } = await Astro.callAction(
+  actions.getRecommendedProducts,
+  { lang, excludeSlug: productSlug }
+);
+const recommendedProducts = recommendedResponse?.data ?? [];
+---
+
+<Layout
+  title={`${product.name} | ${content.meta.titleSuffix}`}
+  lang={lang}
+  description={product.description}
+  image={product.image}
+>
+  <ProductHeader lang={lang} productName={product.name} />
+  <ProductDetailHero product={product} lang={lang} />
+  <RecommendedProducts products={recommendedProducts} lang={lang} />
+</Layout>

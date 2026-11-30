@@ -1,0 +1,124 @@
+{
+  "faqs": [
+    {
+      "id": "faq-01",
+      "number": "01",
+      "question": {
+        "es": "¿Cuáles son los ingredientes activos de estos productos?",
+        "en": "What are the active ingredients in these products?"
+      },
+      "answer": {
+        "es": "Los productos Antigrip contienen ingredientes activos como acetaminofén (analgésico), dextrometorfano HBr (supresor de la tos), fenilefrina HCl (descongestionante nasal) y clorfeniramina maleato (antihistamínico).",
+        "en": "Antigrip products contain active ingredients such as acetaminophen (pain reliever), dextromethorphan HBr (cough suppressant), phenylephrine HCl (nasal decongestant), and chlorpheniramine maleate (antihistamine)."
+      }
+    },
+    {
+      "id": "faq-02",
+      "number": "02",
+      "question": {
+        "es": "¿Cómo debo usar el Té Día para Gripe y Tos?",
+        "en": "How should I use the Daytime Flu & Cough Tea?"
+      },
+      "answer": {
+        "es": "Debes preparar una infusión con una bolsita de té, siguiendo las indicaciones en el envase. Este té alivia temporalmente los síntomas durante el día, como dolor de garganta, fiebre y tos.",
+        "en": "Prepare an infusion with one tea bag, following the instructions on the package. This tea provides temporary relief from symptoms such as sore throat, fever, and cough during the day."
+      }
+    },
+    {
+      "id": "faq-03",
+      "number": "03",
+      "question": {
+        "es": "¿El Té Noche para Gripe y Tos también alivia los mismos síntomas que el Té Día?",
+        "en": "Does the Nighttime Flu & Cough Tea relieve the same symptoms as the Daytime Tea?"
+      },
+      "answer": {
+        "es": "Sí, pero la diferencia principal es que el Té Noche está formulado para favorecer el descanso nocturno, ayudando a mejorar la calidad del sueño mientras alivia los síntomas de la gripe y el resfriado.",
+        "en": "Yes, but the main difference is that the Nighttime Tea is formulated to promote restful sleep while alleviating flu and cold symptoms."
+      }
+    },
+    {
+      "id": "faq-04",
+      "number": "04",
+      "question": {
+        "es": "¿Las cápsulas para Resfriado y Tos son igual de efectivas que el té?",
+        "en": "Are the Cold & Cough Capsules as effective as the tea?"
+      },
+      "answer": {
+        "es": "Las cápsulas proporcionan un alivio rápido de la congestión nasal, dolores corporales, fiebre y dolor de cabeza. Son una opción práctica si prefieres un formato más rápido y fácil de tomar.",
+        "en": "The capsules provide fast relief from nasal congestion, body aches, fever, and headaches. They are a practical option if you prefer a quicker and easier-to-take format."
+      }
+    },
+    {
+      "id": "faq-05",
+      "number": "05",
+      "question": {
+        "es": "¿Puedo usar estos productos si estoy tomando otros medicamentos?",
+        "en": "Can I use these products if I am taking other medications?"
+      },
+      "answer": {
+        "es": "Si estás tomando otros medicamentos o tienes alguna condición médica, te recomendamos consultar con tu médico antes de utilizar Antigrip para asegurarte de que no haya interacciones.",
+        "en": "If you are taking other medications or have a medical condition, we recommend consulting your doctor before using Antigrip to ensure there are no interactions."
+      }
+    },
+    {
+      "id": "faq-06",
+      "number": "06",
+      "question": {
+        "es": "¿Son los productos de Antigrip adecuados para niños?",
+        "en": "Are Antigrip products suitable for children?"
+      },
+      "answer": {
+        "es": "La línea Antigrip está diseñada para adultos. Si deseas un tratamiento para niños, consulta con un pediatra antes de administrar estos productos a menores de 12 años.",
+        "en": "The Antigrip line is designed for adults. If you need a treatment for children, consult a pediatrician before giving these products to children under 12 years old."
+      }
+    },
+    {
+      "id": "faq-07",
+      "number": "07",
+      "question": {
+        "es": "¿Cuánto tiempo debo tomar los productos Antigrip para sentirme mejor?",
+        "en": "How long should I take Antigrip products to feel better?"
+      },
+      "answer": {
+        "es": "Los productos proporcionan alivio temporal de los síntomas. La duración depende de la severidad de los síntomas y la respuesta individual. Si los síntomas persisten por más de 5 días, es recomendable consultar a un médico.",
+        "en": "These products provide temporary symptom relief. The duration depends on symptom severity and individual response. If symptoms persist for more than five days, consult a doctor."
+      }
+    },
+    {
+      "id": "faq-08",
+      "number": "08",
+      "question": {
+        "es": "¿Dónde puedo comprar los productos Antigrip de Pharmadel?",
+        "en": "Where can I buy Pharmadel's Antigrip products?"
+      },
+      "answer": {
+        "es": "Los productos Antigrip están disponibles en línea y en tiendas asociadas a CAD Import, distribuidores autorizados de Pharmadel. ¡Haz tu pedido ahora y disfruta de la comodidad de recibirlo en casa!",
+        "en": "Antigrip products are available online and at stores partnered with CAD Import, authorized distributors of Pharmadel. Order now and enjoy the convenience of home delivery!"
+      }
+    },
+    {
+      "id": "faq-09",
+      "number": "09",
+      "question": {
+        "es": "¿Durante cuánto tiempo puedo tomar Antigrip?",
+        "en": "How long can I take Antigrip?"
+      },
+      "answer": {
+        "es": "La duración del tratamiento con Antigrip dependerá de la gravedad de tus síntomas y de las indicaciones del producto. Es importante seguir las instrucciones del prospecto o consultar a tu médico.",
+        "en": "The duration of Antigrip treatment depends on the severity of your symptoms and the product's instructions. It is important to follow the package directions or consult your doctor."
+      }
+    },
+    {
+      "id": "faq-10",
+      "number": "10",
+      "question": {
+        "es": "¿Antigrip puede causar somnolencia?",
+        "en": "Can Antigrip cause drowsiness?"
+      },
+      "answer": {
+        "es": "Algunos componentes de Antigrip pueden causar somnolencia. Te recomendamos leer el prospecto para conocer los posibles efectos secundarios y tomar precauciones al conducir o realizar actividades que requieran atención.",
+        "en": "Some components of Antigrip may cause drowsiness. We recommend reading the package insert for potential side effects and taking precautions when driving or performing activities that require attention."
+      }
+    }
+  ]
+}

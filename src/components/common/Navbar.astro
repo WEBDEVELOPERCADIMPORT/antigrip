@@ -1,0 +1,157 @@
+---
+import type { Lang } from '../../i18n/config.i18n';
+import { useTranslations } from '../../i18n/utils.i18n';
+import globalContent from '../../data/site-global-content.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { navLinks } = useTranslations(lang);
+const g = globalContent[lang] ?? globalContent.es;
+
+const currentPath = Astro.url.pathname;
+const switchLangPath =
+  lang === 'es'
+    ? currentPath.replace(/^\/es(\/|$)/, '/en$1')
+    : currentPath.replace(/^\/en(\/|$)/, '/es$1');
+---
+
+<header class="sticky top-0 z-50 w-full bg-[var(--color-surface-card)]/95 backdrop-blur-md border-b border-[var(--color-border-subtle)]/60 shadow-xs">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href={`/${lang}/`} class="flex items-center shrink-0 transition-opacity hover:opacity-85">
+        <img src={g.brand.logoWhite} alt={g.brand.logoAlt} class="h-9 sm:h-10 w-auto object-contain" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7">
+        <ul class="flex items-center gap-6 text-sm font-semibold text-[var(--color-text-primary)]">
+          {navLinks.map((item) => (
+            <li class="relative group">
+              <a
+                href={item.href}
+                class="flex items-center gap-1 py-2 hover:text-[var(--color-brand-primary)] transition-colors"
+              >
+                <span>{item.label}</span>
+                {item.children && item.children.length > 0 && (
+                  <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                )}
+              </a>
+
+              {item.children && item.children.length > 0 && (
+                <div class="absolute left-0 top-full hidden group-hover:block pt-1.5 w-60 z-50">
+                  <ul class="bg-[var(--color-surface-card)] border border-[var(--color-border-subtle)]/70 rounded-xl shadow-lg p-1.5 flex flex-col gap-0.5">
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          class="block px-3.5 py-2 text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-page)] hover:text-[var(--color-brand-primary)] rounded-lg transition-colors"
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <div class="h-5 w-px bg-[var(--color-border-subtle)]"></div>
+
+        <!-- Language Switcher -->
+        <a
+          href={switchLangPath}
+          title={g.languageSwitcher.switchTitle}
+          class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-surface-page)] px-3.5 py-1.5 text-xs font-bold text-[var(--color-text-primary)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
+        >
+          <span>{lang === 'es' ? g.languageSwitcher.enLabel : g.languageSwitcher.esLabel}</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="flex md:hidden items-center gap-2.5">
+        <a
+          href={switchLangPath}
+          title={g.languageSwitcher.switchTitle}
+          class="inline-flex items-center rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-surface-page)] px-3 py-1 text-xs font-bold text-[var(--color-text-primary)]"
+        >
+          {lang === 'es' ? g.languageSwitcher.enLabel : g.languageSwitcher.esLabel}
+        </a>
+
+        <button
+          type="button"
+          class="mobile-nav-toggle inline-flex items-center justify-center rounded-lg p-2 text-[var(--color-text-primary)] hover:bg-[var(--color-surface-page)] focus:outline-none"
+          aria-expanded="false"
+          aria-controls="mobile-nav-menu"
+        >
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-nav-menu" class="hidden md:hidden border-t border-[var(--color-border-subtle)]/60 bg-[var(--color-surface-card)] px-4 py-4">
+    <ul class="space-y-2 text-sm font-semibold text-[var(--color-text-primary)]">
+      {navLinks.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="mobile-nav-link block rounded-lg px-3 py-2 hover:bg-[var(--color-surface-page)] hover:text-[var(--color-brand-primary)] transition-colors"
+          >
+            {item.label}
+          </a>
+          {item.children && item.children.length > 0 && (
+            <ul class="mt-1 ml-4 space-y-1 border-l-2 border-[var(--color-brand-primary)]/30 pl-3">
+              {item.children.map((child) => (
+                <li>
+                  <a
+                    href={child.href}
+                    class="mobile-nav-link block rounded-lg px-2 py-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-brand-primary)]"
+                  >
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  function initMobileNav() {
+    const toggle = document.querySelector('.mobile-nav-toggle') as HTMLButtonElement | null;
+    const menu = document.getElementById('mobile-nav-menu');
+    if (!toggle || !menu) return;
+    if (toggle.dataset.bound === 'true') return;
+    toggle.dataset.bound = 'true';
+
+    toggle.addEventListener('click', () => {
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isExpanded));
+      menu.classList.toggle('hidden', isExpanded);
+    });
+
+    menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        menu.classList.add('hidden');
+      });
+    });
+  }
+
+  initMobileNav();
+  document.addEventListener('astro:page-load', initMobileNav);
+</script>

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colores de Marca */
+  --color-brand-primary: #0B8A42;
+  --color-brand-primary-hover: #086E34;
+  --color-brand-dark: #074D26;
+  --color-brand-emerald: #12A854;
+
+  /* Colores de Superficie y Fondos */
+  --color-surface-page: #F4F5F7;
+  --color-surface-card: #FFFFFF;
+  --color-surface-card-muted: #EAECEF;
+
+  /* Colores de Tipografía y Bordes */
+  --color-text-primary: #1A1D20;
+  --color-text-secondary: #4B5563;
+  --color-text-inverse: #FFFFFF;
+  --color-border-subtle: #D1D5DB;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface-page);
+    color: var(--color-text-primary);
+  }
+
+  body {
+    background-color: var(--color-surface-page);
+    color: var(--color-text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+/* Degradados Globales Requeridos */
+.bg-antigrip-hero {
+  background: radial-gradient(
+    circle at 35% 45%,
+    var(--color-brand-emerald) 0%,
+    var(--color-brand-primary) 48%,
+    var(--color-brand-dark) 100%
+  );
+}
+
+.bg-antigrip-locator {
+  background: linear-gradient(
+    90deg,
+    var(--color-brand-dark) 0%,
+    var(--color-brand-primary) 48%,
+    rgba(11, 138, 66, 0.72) 68%,
+    rgba(11, 138, 66, 0.15) 100%
+  );
+}
+
+.bg-antigrip-faq {
+  background-color: var(--color-surface-card-muted);
+  background-image: radial-gradient(
+    circle at 12% 92%,
+    rgba(18, 168, 84, 0.42) 0%,
+    rgba(11, 138, 66, 0.14) 26%,
+    transparent 52%
+  );
+}
+
+.bg-antigrip-product-stage {
+  background: linear-gradient(
+    135deg,
+    var(--color-surface-card) 0%,
+    rgba(18, 168, 84, 0.14) 45%,
+    rgba(11, 138, 66, 0.24) 75%,
+    rgba(7, 77, 38, 0.34) 100%
+  );
+}
+
+/* Botones de Marca */
+.btn-antigrip-primary {
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-antigrip-primary:hover,
+.btn-antigrip-primary:focus-visible {
+  background-color: var(--color-brand-primary-hover);
+}
+
+.btn-antigrip-outline {
+  border: 1.5px solid var(--color-text-inverse);
+  color: var(--color-text-inverse);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-antigrip-outline:hover,
+.btn-antigrip-outline:focus-visible {
+  background-color: rgba(255, 255, 255, 0.14);
+}

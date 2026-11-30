@@ -1,0 +1,35 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import productContent from "../../../data/site-product-content.json";
+
+interface Props {
+  lang: Lang;
+  productName: string;
+}
+
+const { lang, productName } = Astro.props;
+const t = productContent[lang] ?? productContent.es;
+---
+
+<div class="bg-antigrip-hero w-full text-[var(--color-text-inverse)] border-b border-white/10">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+    <nav class="flex items-center gap-2 text-xs sm:text-sm font-medium text-white/85">
+      <a href={`/${lang}/`} class="hover:text-white transition-colors">
+        {t.productDetail.backToHomeLabel}
+      </a>
+      <span aria-hidden="true" class="text-white/50">{t.productDetail.breadcrumbDivider}</span>
+      <span class="font-bold text-white truncate max-w-xs sm:max-w-md">{productName}</span>
+    </nav>
+
+    <a
+      href={`/${lang}/`}
+      class="btn-antigrip-outline inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-bold"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>{t.productDetail.backToHomeLabel}</span>
+    </a>
+  </div>
+</div>

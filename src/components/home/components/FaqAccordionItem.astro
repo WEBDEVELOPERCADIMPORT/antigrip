@@ -1,0 +1,33 @@
+---
+interface Props {
+  id: string;
+  number: string;
+  question: string;
+  answer: string;
+}
+
+const { id, number, question, answer } = Astro.props;
+---
+
+<div class="border-b border-[var(--color-border-subtle)] py-4">
+  <button
+    type="button"
+    class="faq-trigger flex w-full items-start justify-between gap-4 text-left focus:outline-none group"
+    aria-expanded="false"
+    aria-controls={`faq-panel-${id}`}
+    data-faq-target={`faq-panel-${id}`}
+  >
+    <span class="flex items-baseline gap-3 text-sm sm:text-base font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-brand-primary)] transition-colors">
+      <span class="font-extrabold text-[var(--color-text-primary)] tabular-nums shrink-0">{number}</span>
+      <span>{question}</span>
+    </span>
+    <span class="faq-icon shrink-0 text-lg font-bold text-[var(--color-brand-primary)] leading-none select-none transition-transform duration-200" aria-hidden="true">+</span>
+  </button>
+
+  <div
+    id={`faq-panel-${id}`}
+    class="faq-panel hidden pt-3 pl-8 pr-4 text-sm text-[var(--color-text-secondary)] leading-relaxed"
+  >
+    {answer}
+  </div>
+</div>

@@ -1,0 +1,111 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import globalContent from "../../../data/site-global-content.json";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const g = globalContent[lang] ?? globalContent.es;
+const t = homeContent[lang] ?? homeContent.es;
+---
+
+<section class="w-full py-2" data-animate="fade-in">
+  <div
+    class="before-after-container relative w-full h-64 sm:h-80 md:h-[420px] overflow-hidden select-none bg-[var(--color-brand-dark)]"
+    data-before-after
+  >
+    <!-- Right / Background layer: Sick (grayscale) -->
+    <img
+      src={t.beforeAfter.sickImage}
+      alt={t.beforeAfter.sickImageAlt}
+      class="absolute inset-0 h-full w-full object-cover object-center grayscale pointer-events-none"
+      loading="lazy"
+    />
+
+    <!-- Left / Clipped layer: Healthy (color) -->
+    <div
+      class="before-after-healthy absolute inset-0 overflow-hidden pointer-events-none"
+      style="clip-path: inset(0 50% 0 0);"
+    >
+      <img
+        src={t.beforeAfter.healthyImage}
+        alt={t.beforeAfter.healthyImageAlt}
+        class="h-full w-full object-cover object-center"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- Subtle left gradient for text legibility -->
+    <div class="absolute inset-y-0 left-0 w-2/3 sm:w-1/2 bg-gradient-to-r from-black/55 via-black/25 to-transparent pointer-events-none"></div>
+
+    <!-- Overlay Brand & Headline -->
+    <div class="relative z-10 mx-auto max-w-6xl h-full flex flex-col justify-center px-6 sm:px-10 pointer-events-none">
+      <img
+        src={g.brand.logoWhite}
+        alt={g.brand.logoAlt}
+        class="h-7 sm:h-9 w-auto object-contain self-start mb-2"
+        loading="lazy"
+      />
+      <p class="text-xl sm:text-3xl font-extrabold text-[var(--color-text-inverse)] max-w-xs leading-tight drop-shadow">
+        {t.beforeAfter.overlayHeadline}
+      </p>
+    </div>
+
+    <!-- Vertical Divider & Handle -->
+    <div
+      class="before-after-divider absolute inset-y-0 left-1/2 -translate-x-1/2 w-0.5 bg-[var(--color-text-inverse)] z-20 pointer-events-none"
+    >
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--color-text-inverse)] bg-[var(--color-brand-primary)]/90 text-[var(--color-text-inverse)] shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 -ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Accessible Range Input -->
+    <input
+      type="range"
+      min="5"
+      max="95"
+      value="50"
+      aria-label={t.beforeAfter.sliderAriaLabel}
+      class="before-after-range absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
+    />
+  </div>
+</section>
+
+<script>
+  function initBeforeAfter() {
+    const containers = document.querySelectorAll('[data-before-after]');
+    containers.forEach((container) => {
+      const range = container.querySelector('.before-after-range') as HTMLInputElement | null;
+      const healthyLayer = container.querySelector('.before-after-healthy') as HTMLElement | null;
+      const divider = container.querySelector('.before-after-divider') as HTMLElement | null;
+
+      if (!range || !healthyLayer || !divider) return;
+      if (range.dataset.bound === 'true') return;
+      range.dataset.bound = 'true';
+
+      const updatePosition = (val: string) => {
+        const pct = Number(val);
+        const rightInset = 100 - pct;
+        healthyLayer.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+        divider.style.left = `${pct}%`;
+      };
+
+      range.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        updatePosition(target.value);
+      });
+    });
+  }
+
+  initBeforeAfter();
+  document.addEventListener('astro:page-load', initBeforeAfter);
+</script>

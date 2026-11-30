@@ -1,0 +1,204 @@
+{
+  "es": {
+    "brandName": "Antigrip® | A la gripe le pone fin",
+    "meta": {
+      "title": "Antigrip® | A la gripe le pone fin",
+      "description": "Recupérate rápido con nuestras cápsulas y tés Antigrip. Alivio rápido y efectivo contra los síntomas de la gripe y el resfriado."
+    },
+    "hero": {
+      "title": "A la gripe le pone fin.",
+      "subtitle": "Recupérate rápido con nuestras cápsulas y tés.",
+      "primaryCta": {
+        "label": "CÓMPRALO EN VAS AL SUPER",
+        "url": "https://vasalsuper.store/collections/all?q=antigrip"
+      },
+      "secondaryCta": {
+        "label": "ENCUENTRA UNA TIENDA",
+        "href": "#store-locator"
+      },
+      "prevAriaLabel": "Diapositiva anterior",
+      "nextAriaLabel": "Siguiente diapositiva",
+      "slides": [
+        {
+          "image": "/images/home/hero-family.webp",
+          "alt": "Familia feliz y saludable abrigada con Antigrip"
+        },
+        {
+          "image": "/images/home/hero-woman.webp",
+          "alt": "Mujer sintiéndose aliviada y saludable con Antigrip"
+        }
+      ]
+    },
+    "valueProposition": {
+      "title": "Un aliado confiable contra los síntomas de la gripe.",
+      "description": "Antigrip alivia eficazmente los síntomas del resfriado y la gripe, utilizando fórmulas comprobadas que combinan analgésicos, descongestionantes, antihistamínicos y supresores de la tos.",
+      "pillars": [
+        {
+          "id": "fast-relief",
+          "icon": "/images/home/icon-fast-relief.png",
+          "iconAlt": "Icono de alivio rápido",
+          "title": "Alivio rápido",
+          "description": "Formulado para proporcionar un alivio rápido de los síntomas."
+        },
+        {
+          "id": "variety",
+          "icon": "/images/home/icon-variety.png",
+          "iconAlt": "Icono de variedad de presentaciones",
+          "title": "Variedad de presentaciones",
+          "description": "Diferentes opciones adaptadas a las necesidades de cada persona."
+        },
+        {
+          "id": "trusted-brand",
+          "icon": "/images/home/icon-trusted.png",
+          "iconAlt": "Icono de marca confiable",
+          "title": "Marca confiable",
+          "description": "Respaldada por Pharmadel, una empresa farmacéutica con amplia experiencia."
+        }
+      ]
+    },
+    "beforeAfter": {
+      "overlayHeadline": "A la gripe pone fin.",
+      "healthyImage": "/images/home/before-after-healthy.webp",
+      "healthyImageAlt": "Persona sintiéndose aliviada y descansando con bienestar",
+      "sickImage": "/images/home/before-after-sick.webp",
+      "sickImageAlt": "Persona con síntomas de gripe y resfriado antes del alivio",
+      "sliderAriaLabel": "Deslizador comparativo de antes y después del alivio Antigrip"
+    },
+    "showcase": {
+      "title": "Antigrip combate todos los síntomas del resfriado",
+      "subtitle": "Logra el alivio rápido y completo que necesitas.",
+      "walmartButtonLabel": "Cómpralo en Vas al Super",
+      "walmartIcon": "/images/home/icon-vasalsuper.webp",
+      "walmartIconAlt": "Icono Vas al Super",
+      "detailsButtonLabel": "Ver detalles del producto",
+      "prevAriaLabel": "Producto anterior",
+      "nextAriaLabel": "Siguiente producto",
+      "trustClosingTitle": "Miles de familias han sanado con Antigrip®"
+    },
+    "promoModal": {
+      "image": "/images/home/promo-cvs-flyer.jpg",
+      "alt": "Antigrip a la gripe le pone fin disponible en CVS Pharmacy",
+      "retailerUrl": "https://www.cvs.com/shop/antigrip-cough-cold-gelcaps-8-ct-prodid-937626",
+      "closeAriaLabel": "Cerrar anuncio promocional"
+    },
+    "storeLocator": {
+      "title": "¡Siéntete mejor al instante!",
+      "subtitle": "Encuentra tu tienda más cercana y ponle fin al resfriado.",
+      "inputPlaceholder": "Ingresa tu Código Postal o ciudad",
+      "inputAriaLabel": "Código postal para buscar tiendas cercanas",
+      "submitLabel": "BUSCAR",
+      "searchingLabel": "Buscando tiendas cercanas...",
+      "emptyResultLabel": "No se encontraron tiendas para ese código postal. Prueba con 77500, 77710, 77780 o 77400.",
+      "invalidZipLabel": "Por favor ingresa un código postal válido.",
+      "zipPrefixLabel": "C.P.",
+      "mapTitle": "Mapa de ubicación de la tienda",
+      "backgroundImage": "/images/home/pharmacy-aisle-bg.webp",
+      "backgroundAlt": "Pasillo de farmacia con medicamentos Antigrip"
+    },
+    "faq": {
+      "title": "¿Tienes dudas sobre la línea Antigrip?",
+      "subtitle": "Encuentra aquí las respuestas que necesitas."
+    }
+  },
+  "en": {
+    "brandName": "Antigrip® | Puts an end to the flu",
+    "meta": {
+      "title": "Antigrip® | Puts an end to the flu",
+      "description": "Recover quickly with our Antigrip capsules and teas. Fast and effective relief against cold and flu symptoms."
+    },
+    "hero": {
+      "title": "Ends the Flu for Good.",
+      "subtitle": "Recover quickly with our capsules and teas.",
+      "primaryCta": {
+        "label": "BUY IT IN VAS AL SUPER",
+        "url": "https://vasalsuper.store/collections/all?q=antigrip"
+      },
+      "secondaryCta": {
+        "label": "FIND A STORE",
+        "href": "#store-locator"
+      },
+      "prevAriaLabel": "Previous slide",
+      "nextAriaLabel": "Next slide",
+      "slides": [
+        {
+          "image": "/images/home/hero-family.webp",
+          "alt": "Happy and healthy family bundled up with Antigrip"
+        },
+        {
+          "image": "/images/home/hero-woman.webp",
+          "alt": "Woman feeling relieved and healthy with Antigrip"
+        }
+      ]
+    },
+    "valueProposition": {
+      "title": "A Reliable Ally Against Flu Symptoms.",
+      "description": "Antigrip effectively relieves cold and flu symptoms using proven formulas that combine pain relievers, decongestants, antihistamines, and cough suppressants.",
+      "pillars": [
+        {
+          "id": "fast-relief",
+          "icon": "/images/home/icon-fast-relief.png",
+          "iconAlt": "Fast relief icon",
+          "title": "Fast Relief",
+          "description": "Formulated to provide quick symptom relief."
+        },
+        {
+          "id": "variety",
+          "icon": "/images/home/icon-variety.png",
+          "iconAlt": "Variety of options icon",
+          "title": "Variety of Options",
+          "description": "Different presentations tailored to individual needs."
+        },
+        {
+          "id": "trusted-brand",
+          "icon": "/images/home/icon-trusted.png",
+          "iconAlt": "Trusted brand icon",
+          "title": "Trusted Brand",
+          "description": "Backed by Pharmadel, a pharmaceutical company with extensive experience."
+        }
+      ]
+    },
+    "beforeAfter": {
+      "overlayHeadline": "Puts an end to the flu.",
+      "healthyImage": "/images/home/before-after-healthy.webp",
+      "healthyImageAlt": "Person feeling relieved and resting comfortably",
+      "sickImage": "/images/home/before-after-sick.webp",
+      "sickImageAlt": "Person experiencing cold and flu symptoms before relief",
+      "sliderAriaLabel": "Before and after Antigrip relief comparison slider"
+    },
+    "showcase": {
+      "title": "Antigrip fights all the symptoms of the common cold",
+      "subtitle": "Achieve the fast and complete relief you need.",
+      "walmartButtonLabel": "Buy it in Vas al Super",
+      "walmartIcon": "/images/home/icon-vasalsuper.webp",
+      "walmartIconAlt": "Vas al Super icon",
+      "detailsButtonLabel": "View product details",
+      "prevAriaLabel": "Previous product",
+      "nextAriaLabel": "Next product",
+      "trustClosingTitle": "Thousands of families have healed with Antigrip®"
+    },
+    "promoModal": {
+      "image": "/images/home/promo-cvs-flyer.jpg",
+      "alt": "Antigrip ends the flu available at CVS Pharmacy",
+      "retailerUrl": "https://www.cvs.com/shop/antigrip-cough-cold-gelcaps-8-ct-prodid-937626",
+      "closeAriaLabel": "Close promotional modal"
+    },
+    "storeLocator": {
+      "title": "Feel better instantly!",
+      "subtitle": "Find your nearest store and put an end to the cold.",
+      "inputPlaceholder": "Enter your ZIP Code or city",
+      "inputAriaLabel": "ZIP code to search nearby stores",
+      "submitLabel": "SEARCH",
+      "searchingLabel": "Searching nearby stores...",
+      "emptyResultLabel": "No stores found for that ZIP code. Try 77500, 77710, 77780, or 77400.",
+      "invalidZipLabel": "Please enter a valid ZIP code.",
+      "zipPrefixLabel": "ZIP",
+      "mapTitle": "Store location map",
+      "backgroundImage": "/images/home/pharmacy-aisle-bg.webp",
+      "backgroundAlt": "Pharmacy aisle with Antigrip medicines"
+    },
+    "faq": {
+      "title": "Do you have questions about the Antigrip line?",
+      "subtitle": "Find the answers you need here."
+    }
+  }
+}

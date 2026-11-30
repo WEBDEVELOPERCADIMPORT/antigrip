@@ -1,0 +1,140 @@
+{
+  "es": {
+    "brand": {
+      "name": "Antigrip",
+      "logoWhite": "/images/home/logo-antigrip-white.png",
+      "logoAlt": "Antigrip - A la gripe le pone fin",
+      "logoIcon": "/icon.png",
+      "tagline": "A la gripe le pone fin."
+    },
+    "meta": {
+      "siteName": "Antigrip®",
+      "defaultTitle": "Antigrip® | A la gripe le pone fin",
+      "defaultDescription": "Antigrip alivia eficazmente los síntomas del resfriado y la gripe con fórmulas comprobadas en cápsulas y tés.",
+      "defaultImage": "/images/home/hero-family.webp"
+    },
+    "nav": [
+      {
+        "id": "home",
+        "label": "Inicio",
+        "path": ""
+      },
+      {
+        "id": "products",
+        "label": "Productos",
+        "path": "#products",
+        "children": [
+          {
+            "id": "capsulas-antigrip",
+            "label": "Cápsulas Antigrip",
+            "path": "capsulas-antigrip"
+          },
+          {
+            "id": "te-dia-gripe-y-tos",
+            "label": "Té Día Gripe y Tos",
+            "path": "te-dia-gripe-y-tos"
+          },
+          {
+            "id": "te-noche-gripe-y-tos",
+            "label": "Té Noche Gripe y Tos",
+            "path": "te-noche-gripe-y-tos"
+          }
+        ]
+      },
+      {
+        "id": "find-store",
+        "label": "Encuentra una Tienda",
+        "path": "#store-locator"
+      },
+      {
+        "id": "faq",
+        "label": "Preguntas Frecuentes",
+        "path": "#faq"
+      }
+    ],
+    "languageSwitcher": {
+      "esLabel": "ES",
+      "enLabel": "EN",
+      "switchTitle": "Switch to English"
+    },
+    "footer": {
+      "copyright": "© 2026 Antigrip. Todos los derechos reservados."
+    },
+    "notFound": {
+      "title": "404 - Página no encontrada",
+      "code": "404",
+      "heading": "Página no encontrada",
+      "description": "La página o el idioma solicitado no existe.",
+      "backLabel": "Volver al inicio"
+    }
+  },
+  "en": {
+    "brand": {
+      "name": "Antigrip",
+      "logoWhite": "/images/home/logo-antigrip-white.png",
+      "logoAlt": "Antigrip - Ends the Flu for Good",
+      "logoIcon": "/icon.png",
+      "tagline": "Puts an end to the flu."
+    },
+    "meta": {
+      "siteName": "Antigrip®",
+      "defaultTitle": "Antigrip® | Puts an end to the flu",
+      "defaultDescription": "Antigrip effectively relieves cold and flu symptoms with proven formulas in capsules and teas.",
+      "defaultImage": "/images/home/hero-family.webp"
+    },
+    "nav": [
+      {
+        "id": "home",
+        "label": "Home",
+        "path": ""
+      },
+      {
+        "id": "products",
+        "label": "Products",
+        "path": "#products",
+        "children": [
+          {
+            "id": "capsulas-antigrip",
+            "label": "Antigrip Capsules",
+            "path": "capsulas-antigrip"
+          },
+          {
+            "id": "te-dia-gripe-y-tos",
+            "label": "Daytime Flu & Cough Tea",
+            "path": "te-dia-gripe-y-tos"
+          },
+          {
+            "id": "te-noche-gripe-y-tos",
+            "label": "Nighttime Flu & Cough Tea",
+            "path": "te-noche-gripe-y-tos"
+          }
+        ]
+      },
+      {
+        "id": "find-store",
+        "label": "Find Store",
+        "path": "#store-locator"
+      },
+      {
+        "id": "faq",
+        "label": "FAQs",
+        "path": "#faq"
+      }
+    ],
+    "languageSwitcher": {
+      "esLabel": "ES",
+      "enLabel": "EN",
+      "switchTitle": "Cambiar a Español"
+    },
+    "footer": {
+      "copyright": "© 2026 Antigrip. All rights reserved."
+    },
+    "notFound": {
+      "title": "404 - Page not found",
+      "code": "404",
+      "heading": "Page not found",
+      "description": "The requested page or language does not exist.",
+      "backLabel": "Return to home"
+    }
+  }
+}

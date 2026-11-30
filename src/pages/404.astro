@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import globalContent from "../data/site-global-content.json";
+
+const lang = "es" as const;
+const g = globalContent[lang];
+---
+
+<Layout title={g.notFound.title} lang={lang}>
+  <section class="min-h-[70vh] flex flex-col justify-center items-center text-center px-4 py-16">
+    <h1 class="text-8xl sm:text-9xl font-black text-[var(--color-brand-primary)]/25">
+      {g.notFound.code}
+    </h1>
+    <p class="text-2xl font-extrabold text-[var(--color-text-primary)] mt-4">
+      {g.notFound.heading}
+    </p>
+    <p class="text-[var(--color-text-secondary)] mt-2 mb-8 max-w-md">
+      {g.notFound.description}
+    </p>
+    <a
+      href={`/${lang}`}
+      class="btn-antigrip-primary px-8 py-3 rounded-xl font-bold text-sm shadow-sm"
+    >
+      {g.notFound.backLabel}
+    </a>
+  </section>
+</Layout>

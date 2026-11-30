@@ -1,0 +1,40 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import type { ProductItem } from "../../../actions/products/getProducts.action";
+import productContent from "../../../data/site-product-content.json";
+import ProductCard from "../../common/ProductCard.astro";
+
+interface Props {
+  products: ProductItem[];
+  lang: Lang;
+}
+
+const { products, lang } = Astro.props;
+const t = productContent[lang] ?? productContent.es;
+---
+
+{products.length > 0 && (
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16" data-animate="fade-up">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight">
+        {t.productDetail.recommendedTitle}
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-[var(--color-text-secondary)]">
+        {t.productDetail.recommendedSubtitle}
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
+      {products.map((product) => (
+        <ProductCard
+          product={product}
+          lang={lang}
+          buyLabel={t.productDetail.buyAtSupermarketLabel}
+          buyIcon={t.productDetail.buyIcon}
+          buyIconAlt={t.productDetail.buyIconAlt}
+          detailsLabel={t.productDetail.viewDetailsLabel}
+        />
+      ))}
+    </div>
+  </section>
+)}

@@ -1,0 +1,62 @@
+{
+  "products": {
+    "es": [
+      {
+        "id": "capsulas-antigrip",
+        "sku": "36-0119",
+        "slug": "capsulas-antigrip",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/173b2209-26d3-45c2-89ff-da8fb4b6fc7c/products/36-0119.webp",
+        "name": "Cápsulas Antigrip",
+        "description": "Cápsulas Antigrip proporciona un alivio rápido y portátil para los síntomas severos del resfriado y la gripe, incluyendo congestión nasal, dolor de cuerpo, fiebre, dolor de cabeza y tos. Presentación práctica de 8 cápsulas de gel para llevar contigo a cualquier lugar.",
+        "walmartUrl": "https://vasalsuper.store/products/antigrip%C2%AE-gel-8-capsulas?_pos=1&_sid=5ccc1ad6a&_ss=r"
+      },
+      {
+        "id": "te-dia-gripe-y-tos",
+        "sku": "36-0188",
+        "slug": "te-dia-gripe-y-tos",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/173b2209-26d3-45c2-89ff-da8fb4b6fc7c/products/36-0188.webp",
+        "name": "Té Día Gripe y Tos",
+        "description": "Té Día Gripe y Tos combina el alivio reconfortante de una infusión caliente con ingredientes activos efectivos contra el dolor de garganta, congestión nasal, fiebre y tos durante el día. Presentación de 18 sobres individuales.",
+        "walmartUrl": "https://vasalsuper.store/products/antigrip%C2%AE-tea-day-fle-and-tos-18-sobres?_pos=2&_sid=5ccc1ad6a&_ss=r"
+      },
+      {
+        "id": "te-noche-gripe-y-tos",
+        "sku": "36-0189",
+        "slug": "te-noche-gripe-y-tos",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/173b2209-26d3-45c2-89ff-da8fb4b6fc7c/products/36-0189.webp",
+        "name": "Té Noche Gripe y Tos",
+        "description": "Té Noche Gripe y Tos está formulado especialmente para favorecer un descanso nocturno reparador mientras alivia eficazmente los síntomas de la gripe, congestión nasal, fiebre y tos. Presentación de 18 sobres individuales.",
+        "walmartUrl": "https://vasalsuper.store/products/antigrip%C2%AE-te-noche-de-te-y-tos-18-sobres?_pos=5&_sid=5ccc1ad6a&_ss=r"
+      }
+    ],
+    "en": [
+      {
+        "id": "capsulas-antigrip",
+        "sku": "36-0119",
+        "slug": "capsulas-antigrip",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/173b2209-26d3-45c2-89ff-da8fb4b6fc7c/products/36-0119.webp",
+        "name": "Antigrip Capsules",
+        "description": "Antigrip Capsules deliver fast-acting, portable relief for severe cold and flu symptoms, including nasal congestion, body aches, fever, headache, and cough. Convenient 8-gelcap pack designed to go wherever you go.",
+        "walmartUrl": "https://vasalsuper.store/products/antigrip%C2%AE-gel-8-capsulas?_pos=1&_sid=5ccc1ad6a&_ss=r"
+      },
+      {
+        "id": "te-dia-gripe-y-tos",
+        "sku": "36-0188",
+        "slug": "te-dia-gripe-y-tos",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/173b2209-26d3-45c2-89ff-da8fb4b6fc7c/products/36-0188.webp",
+        "name": "Daytime Flu & Cough Tea",
+        "description": "Daytime Flu & Cough Tea pairs the soothing comfort of a warm infusion with proven active ingredients to relieve sore throat, nasal congestion, fever, and cough throughout the day. Box of 18 individual tea bags.",
+        "walmartUrl": "https://vasalsuper.store/products/antigrip%C2%AE-tea-day-fle-and-tos-18-sobres?_pos=2&_sid=5ccc1ad6a&_ss=r"
+      },
+      {
+        "id": "te-noche-gripe-y-tos",
+        "sku": "36-0189",
+        "slug": "te-noche-gripe-y-tos",
+        "image": "https://pub-5927920071e7461abb3ddbb3dcbff7a2.r2.dev/173b2209-26d3-45c2-89ff-da8fb4b6fc7c/products/36-0189.webp",
+        "name": "Nighttime Flu & Cough Tea",
+        "description": "Nighttime Flu & Cough Tea is specially formulated to promote restful sleep while effectively relieving flu symptoms, nasal congestion, fever, and cough. Box of 18 individual tea bags.",
+        "walmartUrl": "https://vasalsuper.store/products/antigrip%C2%AE-te-noche-de-te-y-tos-18-sobres?_pos=5&_sid=5ccc1ad6a&_ss=r"
+      }
+    ]
+  }
+}

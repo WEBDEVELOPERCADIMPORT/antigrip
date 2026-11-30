@@ -1,0 +1,42 @@
+{
+  "es": {
+    "meta": {
+      "titleSuffix": "Antigrip®"
+    },
+    "productDetail": {
+      "backToHomeLabel": "Volver al inicio",
+      "breadcrumbDivider": "/",
+      "brandLineLabel": "Línea Oficial Antigrip®",
+      "skuLabel": "SKU:",
+      "readMoreLabel": "Ver más",
+      "readLessLabel": "Ver menos",
+      "buyAtSupermarketLabel": "Cómpralo en Vas al Super",
+      "buyIcon": "/images/home/icon-vasalsuper.webp",
+      "buyIconAlt": "Icono Vas al Super",
+      "findStoreLabel": "Encuentra una tienda",
+      "recommendedTitle": "También te puede interesar",
+      "recommendedSubtitle": "Explora las demás presentaciones de la línea Antigrip®.",
+      "viewDetailsLabel": "Ver detalles del producto"
+    }
+  },
+  "en": {
+    "meta": {
+      "titleSuffix": "Antigrip®"
+    },
+    "productDetail": {
+      "backToHomeLabel": "Back to home",
+      "breadcrumbDivider": "/",
+      "brandLineLabel": "Official Antigrip® Line",
+      "skuLabel": "SKU:",
+      "readMoreLabel": "Read more",
+      "readLessLabel": "Read less",
+      "buyAtSupermarketLabel": "Buy it in Vas al Super",
+      "buyIcon": "/images/home/icon-vasalsuper.webp",
+      "buyIconAlt": "Vas al Super icon",
+      "findStoreLabel": "Find a store",
+      "recommendedTitle": "You may also like",
+      "recommendedSubtitle": "Explore other presentations from the Antigrip® line.",
+      "viewDetailsLabel": "View product details"
+    }
+  }
+}

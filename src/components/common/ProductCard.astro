@@ -1,0 +1,60 @@
+---
+import type { Lang } from "../../i18n/config.i18n";
+import type { ProductItem } from "../../actions/products/getProducts.action";
+
+interface Props {
+  product: ProductItem;
+  lang: Lang;
+  buyLabel: string;
+  buyIcon?: string;
+  buyIconAlt?: string;
+  detailsLabel: string;
+}
+
+const { product, lang, buyLabel, buyIcon, buyIconAlt = "", detailsLabel } = Astro.props;
+const detailsHref = `/${lang}/${product.slug}`;
+---
+
+<article class="flex flex-col justify-between rounded-2xl bg-[var(--color-surface-card)] p-6 shadow-sm border border-[var(--color-border-subtle)]/40 transition-shadow duration-200 hover:shadow-md h-full">
+  <div>
+    <a href={detailsHref} class="block mb-5 flex items-center justify-center h-52 overflow-hidden rounded-xl bg-[var(--color-surface-page)]/50 p-3">
+      <img
+        src={product.image}
+        alt={product.name}
+        loading="lazy"
+        class="max-h-full w-auto object-contain transition-transform duration-300 hover:scale-105"
+      />
+    </a>
+
+    <h3 class="text-lg font-extrabold text-[var(--color-text-primary)] leading-snug">
+      <a href={detailsHref} class="hover:text-[var(--color-brand-primary)] transition-colors">
+        {product.name}
+      </a>
+    </h3>
+
+    <p class="mt-2 text-sm text-[var(--color-text-secondary)] leading-relaxed">
+      {product.description}
+    </p>
+  </div>
+
+  <div class="mt-6 flex flex-col gap-2.5">
+    <a
+      href={product.walmartUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-antigrip-primary inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs sm:text-sm font-bold tracking-wide text-center"
+    >
+      {buyIcon && (
+        <img src={buyIcon} alt={buyIconAlt} class="h-4 w-4 object-contain" loading="lazy" />
+      )}
+      <span>{buyLabel}</span>
+    </a>
+
+    <a
+      href={detailsHref}
+      class="inline-flex w-full items-center justify-center rounded-lg border border-[var(--color-brand-primary)] px-4 py-2.5 text-xs sm:text-sm font-bold text-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary)] hover:text-[var(--color-text-inverse)] transition-colors text-center"
+    >
+      {detailsLabel}
+    </a>
+  </div>
+</article>

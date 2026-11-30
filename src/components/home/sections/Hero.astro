@@ -1,0 +1,96 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import globalContent from "../../../data/site-global-content.json";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const g = globalContent[lang] ?? globalContent.es;
+const t = homeContent[lang] ?? homeContent.es;
+---
+
+<section class="bg-antigrip-hero relative w-full min-h-[calc(100vh-4rem)] flex items-center overflow-hidden text-[var(--color-text-inverse)]">
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 lg:pt-8 pb-10 lg:pb-0">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+      <!-- Left Column: Corporate Copy & CTAs -->
+      <div class="lg:col-span-6 flex flex-col items-start text-left lg:pb-12" data-animate="slide-in-left">
+        <img
+          src={g.brand.logoWhite}
+          alt={g.brand.logoAlt}
+          class="h-10 sm:h-12 w-auto object-contain mb-6"
+        />
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+          {t.hero.title}
+        </h1>
+
+        <p class="mt-5 text-base sm:text-xl text-[var(--color-text-inverse)]/90 max-w-xl leading-relaxed">
+          {t.hero.subtitle}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href={t.hero.primaryCta.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-antigrip-primary inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-xs sm:text-sm font-bold tracking-wide shadow-lg"
+          >
+            {t.hero.primaryCta.label}
+          </a>
+          <a
+            href={t.hero.secondaryCta.href}
+            class="btn-antigrip-outline inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-xs sm:text-sm font-bold tracking-wide"
+          >
+            {t.hero.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Clean Auto-Advancing Banner Carousel (No buttons) -->
+      <div class="lg:col-span-6 relative flex flex-col items-center justify-end self-end" data-animate="slide-in-right">
+        <div class="hero-carousel relative w-full max-w-xl overflow-hidden">
+          <div class="hero-carousel-track flex transition-transform duration-700 ease-out">
+            {t.hero.slides.map((slide) => (
+              <div class="w-full shrink-0 flex items-end justify-center px-2">
+                <img
+                  src={slide.image}
+                  alt={slide.alt}
+                  class="w-full max-h-[460px] lg:max-h-[560px] object-contain object-bottom drop-shadow-2xl"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initHeroCarousel() {
+    const carousel = document.querySelector('.hero-carousel') as HTMLElement | null;
+    if (!carousel) return;
+    if (carousel.dataset.bound === 'true') return;
+    carousel.dataset.bound = 'true';
+
+    const track = carousel.querySelector('.hero-carousel-track') as HTMLElement | null;
+    if (!track) return;
+
+    const slideCount = track.children.length;
+    if (slideCount <= 1) return;
+
+    let currentIndex = 0;
+
+    setInterval(() => {
+      if (!document.body.contains(carousel)) return;
+      currentIndex = (currentIndex + 1) % slideCount;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }, 5000);
+  }
+
+  initHeroCarousel();
+  document.addEventListener('astro:page-load', initHeroCarousel);
+</script>

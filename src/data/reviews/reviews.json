@@ -1,0 +1,46 @@
+{
+  "reviews": [
+    {
+      "id": 1,
+      "name": "Maria",
+      "comment": "Thank you! Muy efectivo para aliviar los síntomas del resfriado rápidamente.",
+      "rating": 5,
+      "date": "2025-01-20"
+    },
+    {
+      "id": 2,
+      "name": "Tee",
+      "comment": "As advertised. Excelente alivio para la congestión nasal y el dolor de cuerpo.",
+      "rating": 5,
+      "date": "2025-02-04"
+    },
+    {
+      "id": 3,
+      "name": "Yajaira T.",
+      "comment": "Todo bien, me encantó. Muy práctico tener las cápsulas y el té para la noche.",
+      "rating": 5,
+      "date": "2025-02-02"
+    },
+    {
+      "id": 4,
+      "name": "Chuly",
+      "comment": "Excellent! Me ayudó a descansar toda la noche sin tos.",
+      "rating": 5,
+      "date": "2025-01-27"
+    },
+    {
+      "id": 5,
+      "name": "Rosie K.",
+      "comment": "I'm so glad I found Antigrip! Fast relief when I needed it most.",
+      "rating": 5,
+      "date": "2025-01-16"
+    },
+    {
+      "id": 6,
+      "name": "Carlos M.",
+      "comment": "Muy buena fórmula, el té de noche es súper reconfortante y efectivo.",
+      "rating": 4,
+      "date": "2025-01-12"
+    }
+  ]
+}

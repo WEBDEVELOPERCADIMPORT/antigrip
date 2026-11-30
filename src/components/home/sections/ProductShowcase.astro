@@ -1,0 +1,103 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import type { ProductItem } from "../../../actions/products/getProducts.action";
+import homeContent from "../../../data/site-home-content.json";
+import ProductCard from "../../common/ProductCard.astro";
+
+interface Props {
+  lang: Lang;
+  products: ProductItem[];
+}
+
+const { lang, products } = Astro.props;
+const t = homeContent[lang] ?? homeContent.es;
+---
+
+<section id="products" class="mx-auto max-w-6xl px-4 py-14 sm:py-16">
+  <div class="mx-auto max-w-3xl text-center" data-animate="fade-up">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight">
+      {t.showcase.title}
+    </h2>
+    <p class="mt-2.5 text-sm sm:text-base text-[var(--color-text-secondary)]">
+      {t.showcase.subtitle}
+    </p>
+  </div>
+
+  <!-- Product Carousel -->
+  <div class="relative product-carousel-container w-full mt-10" data-animate="fade-up" data-animate-delay="100">
+    <button
+      type="button"
+      class="product-prev-btn absolute left-0 sm:-left-5 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-surface-card)] shadow-md border border-[var(--color-border-subtle)]/60 text-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary)] hover:text-[var(--color-text-inverse)] hover:scale-105 transition-all focus:outline-none cursor-pointer"
+      aria-label={t.showcase.prevAriaLabel}
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <div class="product-track w-full flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 pt-2 px-4 sm:px-2 no-scrollbar scroll-smooth">
+      {products.map((product) => (
+        <div class="snap-center shrink-0 w-[300px] sm:w-[340px] md:w-[360px]">
+          <ProductCard
+            product={product}
+            lang={lang}
+            buyLabel={t.showcase.walmartButtonLabel}
+            buyIcon={t.showcase.walmartIcon}
+            buyIconAlt={t.showcase.walmartIconAlt}
+            detailsLabel={t.showcase.detailsButtonLabel}
+          />
+        </div>
+      ))}
+    </div>
+
+    <button
+      type="button"
+      class="product-next-btn absolute right-0 sm:-right-5 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-surface-card)] shadow-md border border-[var(--color-border-subtle)]/60 text-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary)] hover:text-[var(--color-text-inverse)] hover:scale-105 transition-all focus:outline-none cursor-pointer"
+      aria-label={t.showcase.nextAriaLabel}
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+</section>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<script>
+  function setupProductCarousel() {
+    const carousels = document.querySelectorAll('.product-carousel-container');
+    carousels.forEach((container) => {
+      const el = container as HTMLElement;
+      if (el.dataset.bound === 'true') return;
+      el.dataset.bound = 'true';
+
+      const track = el.querySelector('.product-track');
+      const prevBtn = el.querySelector('.product-prev-btn');
+      const nextBtn = el.querySelector('.product-next-btn');
+
+      if (!track || !prevBtn || !nextBtn) return;
+
+      const scrollAmount = 376;
+
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      });
+    });
+  }
+
+  setupProductCarousel();
+  document.addEventListener('astro:page-load', setupProductCarousel);
+</script>

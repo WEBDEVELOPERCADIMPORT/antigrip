@@ -1,0 +1,106 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import type { ProductItem } from "../../../actions/products/getProducts.action";
+import productContent from "../../../data/site-product-content.json";
+
+interface Props {
+  product: ProductItem;
+  lang: Lang;
+}
+
+const { product, lang } = Astro.props;
+const t = productContent[lang] ?? productContent.es;
+---
+
+<section class="w-full bg-[var(--color-surface-card)] border-b border-[var(--color-border-subtle)]/50">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <!-- Left Column: White + 3-Green Brand Gradient Product Stage -->
+      <div
+        class="lg:col-span-6 relative flex items-center justify-center rounded-3xl bg-antigrip-product-stage border border-[var(--color-brand-primary)]/15 p-10 sm:p-14 overflow-hidden min-h-[340px] sm:min-h-[440px] shadow-xs"
+        data-animate="slide-in-left"
+      >
+        <img
+          src={product.image}
+          alt={product.name}
+          class="relative z-10 max-h-80 sm:max-h-96 w-auto object-contain drop-shadow-xl transition-transform duration-500 hover:scale-105"
+        />
+      </div>
+
+      <!-- Right Column: Editorial Product Information & CTAs -->
+      <div class="lg:col-span-6 flex flex-col items-start" data-animate="slide-in-right">
+        <span class="inline-flex items-center rounded-full bg-[var(--color-surface-page)] px-3.5 py-1 font-mono text-xs font-semibold text-[var(--color-text-secondary)] border border-[var(--color-border-subtle)]/60">
+          {t.productDetail.skuLabel} {product.sku}
+        </span>
+
+        <h1 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--color-text-primary)] tracking-tight leading-[1.1]">
+          {product.name}
+        </h1>
+
+        <div class="mt-5 max-w-xl" data-description-wrapper>
+          <p class="product-detail-desc text-base sm:text-lg text-[var(--color-text-secondary)] leading-relaxed line-clamp-3 transition-all">
+            {product.description}
+          </p>
+          <button
+            type="button"
+            class="product-desc-toggle mt-2 inline-flex items-center text-sm font-bold text-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary-hover)] transition-colors cursor-pointer focus:outline-none"
+            aria-expanded="false"
+            data-more={t.productDetail.readMoreLabel}
+            data-less={t.productDetail.readLessLabel}
+          >
+            {t.productDetail.readMoreLabel}
+          </button>
+        </div>
+
+        <div class="mt-8 w-full border-t border-[var(--color-border-subtle)]/60 pt-8 flex flex-wrap items-center gap-4">
+          <a
+            href={product.walmartUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-antigrip-primary inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl px-8 py-4 text-sm sm:text-base font-bold shadow-md"
+          >
+            <img
+              src={t.productDetail.buyIcon}
+              alt={t.productDetail.buyIconAlt}
+              class="h-5 w-5 object-contain"
+            />
+            <span>{t.productDetail.buyAtSupermarketLabel}</span>
+          </a>
+
+          <a
+            href={`/${lang}/#store-locator`}
+            class="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border-2 border-[var(--color-brand-primary)] px-7 py-3.5 text-sm sm:text-base font-bold text-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary)] hover:text-[var(--color-text-inverse)] transition-colors"
+          >
+            {t.productDetail.findStoreLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initDescriptionToggle() {
+    const wrappers = document.querySelectorAll('[data-description-wrapper]');
+    wrappers.forEach((wrapper) => {
+      const desc = wrapper.querySelector('.product-detail-desc');
+      const btn = wrapper.querySelector('.product-desc-toggle') as HTMLButtonElement | null;
+      if (!desc || !btn) return;
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+
+      const moreLabel = btn.dataset.more ?? '';
+      const lessLabel = btn.dataset.less ?? '';
+
+      btn.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!isExpanded));
+        desc.classList.toggle('line-clamp-3', isExpanded);
+        btn.textContent = isExpanded ? moreLabel : lessLabel;
+      });
+    });
+  }
+
+  initDescriptionToggle();
+  document.addEventListener('astro:page-load', initDescriptionToggle);
+</script>

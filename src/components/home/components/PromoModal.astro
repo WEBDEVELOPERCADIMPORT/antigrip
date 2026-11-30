@@ -1,0 +1,85 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import homeContent from "../../../data/site-home-content.json";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeContent[lang] ?? homeContent.es;
+---
+
+<div
+  id="antigrip-promo-modal"
+  class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-xs p-4 transition-opacity duration-300"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.promoModal.alt}
+>
+  <div class="relative max-w-md w-full">
+    <button
+      type="button"
+      class="promo-modal-close absolute -top-3 -right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-surface-card)] text-[var(--color-text-primary)] shadow-lg hover:bg-[var(--color-brand-primary)] hover:text-[var(--color-text-inverse)] transition-colors cursor-pointer text-xl font-bold leading-none"
+      aria-label={t.promoModal.closeAriaLabel}
+    >
+      ×
+    </button>
+
+    <a
+      href={t.promoModal.retailerUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block overflow-hidden rounded-2xl shadow-2xl"
+    >
+      <img
+        src={t.promoModal.image}
+        alt={t.promoModal.alt}
+        class="w-full h-auto object-contain block"
+      />
+    </a>
+  </div>
+</div>
+
+<script>
+  function initPromoModal() {
+    const modal = document.getElementById('antigrip-promo-modal');
+    if (!modal) return;
+
+    // Show only on initial load / full browser reload, NOT when navigating via ClientRouter
+    const win = window as unknown as { __antigripPromoSeen?: boolean };
+    if (win.__antigripPromoSeen) {
+      modal.classList.add('hidden');
+      return;
+    }
+
+    win.__antigripPromoSeen = true;
+    modal.classList.remove('hidden');
+
+    const closeBtn = modal.querySelector('.promo-modal-close');
+    if (!closeBtn) return;
+    if ((modal as HTMLElement).dataset.bound === 'true') return;
+    (modal as HTMLElement).dataset.bound = 'true';
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  }
+
+  initPromoModal();
+  document.addEventListener('astro:page-load', initPromoModal);
+</script>

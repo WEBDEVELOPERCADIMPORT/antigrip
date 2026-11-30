@@ -1,0 +1,72 @@
+---
+import type { Lang } from "../../../i18n/config.i18n";
+import type { FaqItem } from "../../../actions/faqs/getFaqs.action";
+import homeContent from "../../../data/site-home-content.json";
+import FaqAccordionItem from "../components/FaqAccordionItem.astro";
+
+interface Props {
+  lang: Lang;
+  faqs: FaqItem[];
+}
+
+const { lang, faqs } = Astro.props;
+const t = homeContent[lang] ?? homeContent.es;
+---
+
+<section id="faq" class="mx-auto max-w-6xl px-4 py-10 sm:py-14" data-animate="fade-up">
+  <div class="bg-antigrip-faq rounded-2xl p-6 sm:p-10 lg:p-12 shadow-sm">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <!-- Left Column (1/3) -->
+      <div class="lg:col-span-4" data-animate="slide-in-left">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight leading-tight">
+          {t.faq.title}
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed">
+          {t.faq.subtitle}
+        </p>
+      </div>
+
+      <!-- Right Column (2/3) -->
+      <div class="lg:col-span-8 divide-y-0 border-t border-[var(--color-border-subtle)]" data-animate="fade-up" data-animate-delay="100">
+        {faqs.map((faq) => (
+          <FaqAccordionItem
+            id={faq.id}
+            number={faq.number}
+            question={faq.question[lang] ?? faq.question.es}
+            answer={faq.answer[lang] ?? faq.answer.es}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initFaqAccordion() {
+    const triggers = document.querySelectorAll('.faq-trigger');
+    triggers.forEach((btn) => {
+      const trigger = btn as HTMLButtonElement;
+      if (trigger.dataset.bound === 'true') return;
+      trigger.dataset.bound = 'true';
+
+      trigger.addEventListener('click', () => {
+        const targetId = trigger.dataset.faqTarget;
+        if (!targetId) return;
+
+        const panel = document.getElementById(targetId);
+        const icon = trigger.querySelector('.faq-icon');
+        if (!panel) return;
+
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        panel.classList.toggle('hidden', isExpanded);
+        if (icon) {
+          icon.textContent = isExpanded ? '+' : '−';
+        }
+      });
+    });
+  }
+
+  initFaqAccordion();
+  document.addEventListener('astro:page-load', initFaqAccordion);
+</script>

@@ -1,0 +1,46 @@
+{
+  "stores": [
+    {
+      "id": "store-miami-01",
+      "zipCode": "33101",
+      "retailer": "CVS Pharmacy",
+      "address": "200 Biscayne Blvd, Miami, FL 33131",
+      "mapUrl": "https://maps.google.com/?q=200+Biscayne+Blvd+Miami+FL+33131"
+    },
+    {
+      "id": "store-miami-02",
+      "zipCode": "33101",
+      "retailer": "Walmart Supercenter",
+      "address": "3200 NW 79th St, Miami, FL 33147",
+      "mapUrl": "https://maps.google.com/?q=3200+NW+79th+St+Miami+FL+33147"
+    },
+    {
+      "id": "store-houston-01",
+      "zipCode": "77001",
+      "retailer": "CVS Pharmacy",
+      "address": "1001 McKinney St, Houston, TX 77002",
+      "mapUrl": "https://maps.google.com/?q=1001+McKinney+St+Houston+TX+77002"
+    },
+    {
+      "id": "store-houston-02",
+      "zipCode": "77001",
+      "retailer": "Vas al Super",
+      "address": "5400 Bellaire Blvd, Houston, TX 77081",
+      "mapUrl": "https://vasalsuper.store/"
+    },
+    {
+      "id": "store-la-01",
+      "zipCode": "90001",
+      "retailer": "CVS Pharmacy",
+      "address": "1645 E 103rd St, Los Angeles, CA 90002",
+      "mapUrl": "https://maps.google.com/?q=1645+E+103rd+St+Los+Angeles+CA+90002"
+    },
+    {
+      "id": "store-la-02",
+      "zipCode": "90001",
+      "retailer": "Walmart Neighborhood Market",
+      "address": "4101 Crenshaw Blvd, Los Angeles, CA 90008",
+      "mapUrl": "https://maps.google.com/?q=4101+Crenshaw+Blvd+Los+Angeles+CA+90008"
+    }
+  ]
+}
