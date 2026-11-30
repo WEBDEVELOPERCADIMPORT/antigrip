@@ -1,16 +1,11 @@
-import { defineAction } from 'astro:actions';
+import { defineAction, ActionError } from 'astro:actions';
 import { z } from 'astro:schema';
-import productsData from '../../data/products/products.data.json';
+import {
+  productsService,
+  type ProductItem,
+} from '../../services/products.service';
 
-export interface ProductItem {
-  id: string;
-  sku: string;
-  slug: string;
-  image: string;
-  name: string;
-  description: string;
-  walmartUrl: string;
-}
+export type { ProductItem };
 
 export interface GetProductsResult {
   message: string;
@@ -20,13 +15,26 @@ export interface GetProductsResult {
 export const getProducts = defineAction({
   input: z.object({
     lang: z.enum(['es', 'en']).default('es'),
+    filters: z
+      .record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
+      .optional(),
   }),
-  handler: async ({ lang }): Promise<GetProductsResult> => {
-    const data = (productsData.products?.[lang] ?? productsData.products?.es ?? []) as ProductItem[];
+  handler: async ({ lang, filters }): Promise<GetProductsResult> => {
+    try {
+      const data = await productsService.getProducts(lang, filters);
 
-    return {
-      message: 'Products retrieved successfully',
-      data,
-    };
+      return {
+        message: 'Products retrieved successfully',
+        data,
+      };
+    } catch (error) {
+      throw new ActionError({
+        code: 'INTERNAL_SERVER_ERROR',
+        message:
+          error instanceof Error
+            ? error.message
+            : 'Failed to retrieve products from backend',
+      });
+    }
   },
 });

@@ -1,7 +1,9 @@
-import { defineAction } from 'astro:actions';
+import { defineAction, ActionError } from 'astro:actions';
 import { z } from 'astro:schema';
-import productsData from '../../data/products/products.data.json';
-import type { ProductItem } from './getProducts.action';
+import {
+  productsService,
+  type ProductItem,
+} from '../../services/products.service';
 
 export interface GetRecommendedProductsResult {
   message: string;
@@ -13,13 +15,28 @@ export const getRecommendedProducts = defineAction({
     lang: z.enum(['es', 'en']).default('es'),
     excludeSlug: z.string().min(1),
   }),
-  handler: async ({ lang, excludeSlug }): Promise<GetRecommendedProductsResult> => {
-    const localized = (productsData.products?.[lang] ?? productsData.products?.es ?? []) as ProductItem[];
-    const recommended = localized.filter((p) => p.slug !== excludeSlug);
+  handler: async ({
+    lang,
+    excludeSlug,
+  }): Promise<GetRecommendedProductsResult> => {
+    try {
+      const recommended = await productsService.getRecommendedProducts(
+        lang,
+        excludeSlug
+      );
 
-    return {
-      message: 'Recommended products retrieved successfully',
-      data: recommended,
-    };
+      return {
+        message: 'Recommended products retrieved successfully',
+        data: recommended,
+      };
+    } catch (error) {
+      throw new ActionError({
+        code: 'INTERNAL_SERVER_ERROR',
+        message:
+          error instanceof Error
+            ? error.message
+            : 'Failed to retrieve recommended products from backend',
+      });
+    }
   },
 });
