@@ -10,7 +10,6 @@ import ProductShowcase from "../../components/home/sections/ProductShowcase.astr
 import Reviews from "../../components/common/Reviews.astro";
 import StoreLocatorBanner from "../../components/home/sections/StoreLocatorBanner.astro";
 import FaqSection from "../../components/home/sections/FaqSection.astro";
-import PromoModal from "../../components/home/components/PromoModal.astro";
 
 const lang = Astro.params.lang as Lang;
 
@@ -25,7 +24,10 @@ const { data: productsResponse } = await Astro.callAction(actions.getProducts, {
 });
 const products = productsResponse?.data ?? [];
 
-const { data: reviewsResponse } = await Astro.callAction(actions.getReviews, {});
+const { data: reviewsResponse } = await Astro.callAction(
+  actions.getReviews,
+  {},
+);
 const reviews = reviewsResponse?.data ?? [];
 
 const { data: faqsResponse } = await Astro.callAction(actions.getFaqs, {});
@@ -41,10 +43,11 @@ const faqs = faqsResponse?.data ?? [];
   <ValueProposition lang={lang} />
   <BeforeAfterBanner lang={lang} />
   <ProductShowcase lang={lang} products={products} />
-  {reviews.length > 0 && (
-    <Reviews title={content.showcase.trustClosingTitle} reviews={reviews} />
-  )}
+  {
+    reviews.length > 0 && (
+      <Reviews title={content.showcase.trustClosingTitle} reviews={reviews} />
+    )
+  }
   <StoreLocatorBanner lang={lang} />
   <FaqSection lang={lang} faqs={faqs} />
-  <PromoModal lang={lang} />
 </Layout>
